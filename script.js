@@ -1,163 +1,113 @@
+(() => {
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
-// ================================================
-// LUMEN OFFICIAL WEBSITE
-// INTERACTIONS AND ANIMATIONS
-// ================================================
-
-// 1. SCROLL REVEAL ANIMATIONS
-
-const revealElements = document.querySelectorAll(".reveal");
-
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      revealObserver.unobserve(entry.target);
-    }
+  // Mobile navigation
+  const menuToggle = $('#menuToggle');
+  const mainNav = $('#mainNav');
+  menuToggle?.addEventListener('click', () => {
+    const open = mainNav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
   });
-}, {
-  threshold: 0.12,
-  rootMargin: "0px 0px -35px 0px"
-});
+  $$('#mainNav a').forEach(link => link.addEventListener('click', () => {
+    mainNav.classList.remove('open');
+    menuToggle?.setAttribute('aria-expanded', 'false');
+  }));
 
-revealElements.forEach((element) => {
-  revealObserver.observe(element);
-});
-
-
-// 2. NAVBAR SCROLL EFFECT
-
-const navbar = document.getElementById("navbar");
-
-function updateNavbar() {
-  navbar.classList.toggle("scrolled", window.scrollY > 30);
-}
-
-window.addEventListener("scroll", updateNavbar, {
-  passive: true
-});
-
-updateNavbar();
-
-
-// 3. MOBILE NAVIGATION
-
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
-
-menuToggle.addEventListener("click", () => {
-  const isOpen = navLinks.classList.toggle("open");
-
-  menuToggle.setAttribute(
-    "aria-label",
-    isOpen ? "Close menu" : "Open menu"
-  );
-});
-
-document.querySelectorAll(".nav-links a").forEach((link) => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-    menuToggle.setAttribute("aria-label", "Open menu");
-  });
-});
-
-
-// 4. MOUSE-FOLLOWING RED ATMOSPHERE
-
-const cursorGlow = document.getElementById("cursorGlow");
-
-if (window.matchMedia("(pointer: fine)").matches) {
-  window.addEventListener("pointermove", (event) => {
-    cursorGlow.style.left = `${event.clientX - 150}px`;
-    cursorGlow.style.top = `${event.clientY - 150}px`;
-  }, {
-    passive: true
-  });
-}
-
-
-// 5. SUBTLE FEATURE CARD TILT
-
-const featureCards = document.querySelectorAll(".feature-card");
-
-const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-if (canHover && !reducedMotion) {
-  featureCards.forEach((card) => {
-    card.addEventListener("pointermove", (event) => {
-      const rect = card.getBoundingClientRect();
-
-      const x = (event.clientX - rect.left) / rect.width;
-      const y = (event.clientY - rect.top) / rect.height;
-
-      const rotateX = (0.5 - y) * 4;
-      const rotateY = (x - 0.5) * 4;
-
-      card.style.transform =
-        `translateY(-8px) perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-    });
-
-    card.addEventListener("pointerleave", () => {
-      card.style.transform = "";
-    });
-  });
-}
-
-
-// 6. FOOTER YEAR
-
-const yearElement = document.getElementById("year");
-
-if (yearElement) {
-  yearElement.textContent = new Date().getFullYear();
-}
-
-
-// 7. CLOSE MOBILE MENU WHEN CLICKING OUTSIDE
-
-document.addEventListener("click", (event) => {
-  if (
-    navLinks.classList.contains("open") &&
-    !navLinks.contains(event.target) &&
-    !menuToggle.contains(event.target)
-  ) {
-    navLinks.classList.remove("open");
-    menuToggle.setAttribute("aria-label", "Open menu");
-  }
-});
-
-
-// 8. SMOOTH ANCHOR NAVIGATION
-
-document.querySelectorAll('a[href^="#"]').forEach((link) => {
-  link.addEventListener("click", (event) => {
-    const targetId = link.getAttribute("href");
-
-    if (targetId === "#") return;
-
-    const target = document.querySelector(targetId);
-
-    if (target) {
-      event.preventDefault();
-
-      target.scrollIntoView({
-        behavior: reducedMotion ? "auto" : "smooth",
-        block: "start"
+  // Reveal sections as they enter the viewport.
+  const revealItems = $$('.reveal');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          obs.unobserve(entry.target);
+        }
       });
+    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+    revealItems.forEach(item => observer.observe(item));
+  } else revealItems.forEach(item => item.classList.add('visible'));
+
+  // Reading progress line.
+  const progress = $('#scrollProgress');
+  const updateProgress = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const percent = max > 0 ? (window.scrollY / max) * 100 : 0;
+    if (progress) progress.style.width = `${percent}%`;
+  };
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  // Footer year.
+  const year = $('#year');
+  if (year) year.textContent = new Date().getFullYear();
+
+  // White fireflies: slow drift, individual blinking, soft multi-layer glow.
+  const canvas = $('#fireflies');
+  const ctx = canvas?.getContext('2d');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let width = 0, height = 0, dpr = 1, particles = [], raf = 0;
+  const rand = (min, max) => Math.random() * (max - min) + min;
+  function resize() {
+    if (!canvas || !ctx) return;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth; height = window.innerHeight;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    canvas.style.width = `${width}px`; canvas.style.height = `${height}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.min(58, Math.max(22, Math.floor(width / 24)));
+    particles = Array.from({ length: count }, () => ({
+      x: rand(0, width), y: rand(0, height),
+      vx: rand(-.12, .12), vy: rand(-.16, .10),
+      radius: rand(1, 2.1), phase: rand(0, Math.PI * 2),
+      speed: rand(.35, 1.1), drift: rand(.2, .8)
+    }));
+  }
+  function draw(time = 0) {
+    if (!ctx || !canvas) return;
+    ctx.clearRect(0, 0, width, height);
+    const t = time * .001;
+    for (const p of particles) {
+      p.x += p.vx + Math.sin(t * p.drift + p.phase) * .12;
+      p.y += p.vy + Math.cos(t * p.drift + p.phase) * .08;
+      if (p.x < -12) p.x = width + 12;
+      if (p.x > width + 12) p.x = -12;
+      if (p.y < -12) p.y = height + 12;
+      if (p.y > height + 12) p.y = -12;
+      const blink = .22 + .55 * ((Math.sin(t * p.speed + p.phase) + 1) / 2);
+      const r = p.radius;
+      const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 8);
+      glow.addColorStop(0, `rgba(255,255,255,${blink * .9})`);
+      glow.addColorStop(.15, `rgba(255,245,247,${blink * .42})`);
+      glow.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath(); ctx.arc(p.x, p.y, r * 8, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = `rgba(255,255,255,${blink})`;
+      ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill();
     }
-  });
-});
+    if (!reducedMotion) raf = requestAnimationFrame(draw);
+  }
+  if (ctx) {
+    resize();
+    if (reducedMotion) draw(0);
+    else raf = requestAnimationFrame(draw);
+    window.addEventListener('resize', resize, { passive: true });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) cancelAnimationFrame(raf);
+      else if (!reducedMotion) raf = requestAnimationFrame(draw);
+    });
+  }
 
+  // FAQ: keep the open state tidy on smaller screens.
+  const faqItems = $$('details', $('.faq-list') || document);
+  faqItems.forEach(item => item.addEventListener('toggle', () => {
+    if (item.open && window.innerWidth < 700) {
+      faqItems.forEach(other => { if (other !== item) other.open = false; });
+    }
+  }));
 
-// 9. LUMEN IS READY
-
-console.log(
-  "%c✦ LUMEN",
-  "font-size:28px;font-weight:bold;color:#ed1837;"
-);
-
-console.log(
-  "%cLet the music illuminate your world.",
-  "font-size:13px;color:#ff7587;"
-);
+  // If the user has reduced motion enabled, keep the page calm.
+  if (reducedMotion) document.documentElement.classList.add('reduced-motion');
+})();
