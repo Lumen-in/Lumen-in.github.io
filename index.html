@@ -1,164 +1,411 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090607">
-  <meta name="description" content="Lumen — a native YouTube Music desktop experience. Music, lyrics, discovery and listening tools in one beautifully crafted app.">
-  <title>Lumen — Music, in a different light.</title>
-  <link rel="icon" type="image/webp" href="assets/lumen.webp">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumen 1.0.3 — the music player that glows with your song</title>
+  <meta name="description" content="Lumen is an unofficial YouTube Music desktop player with synced lyrics, frosted glass, song-coloured themes, an equalizer, downloads and more. Developed by Rishabh Sah.">
+  <meta name="theme-color" content="#0a0204">
+  <link rel="icon" href="assets/lumen.webp" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Unbounded:wght@400;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <div class="noise"></div>
+
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="pre-rings"><i></i><i></i><i></i>
+      <span class="logo pre-logo"><img src="assets/lumen.webp" alt=""></span>
+    </div>
+    <div class="pre-word"><b>L</b><b>U</b><b>M</b><b>E</b><b>N</b></div>
+  </div>
+
+  <div class="backdrop" aria-hidden="true">
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  </div>
   <canvas id="fireflies" aria-hidden="true"></canvas>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="site-header" id="top">
-    <a class="brand" href="#top" aria-label="Lumen home">
-      <img src="assets/lumen.webp" alt="Lumen app icon"><span>LUMEN</span>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <header class="topbar glass">
+    <a class="brand" href="#top">
+      <span class="logo small"><img src="assets/lumen.webp" alt=""></span>
+      <strong>Lumen</strong><em>1.0.3</em>
     </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
-    <nav class="main-nav" id="mainNav">
-      <a href="#experience">Experience</a><a href="#features">Features</a><a href="#how-it-works">How it works</a><a href="#developer">Developer</a>
-      <a class="nav-download" href="#download">Get Lumen <span>↗</span></a>
+    <nav class="toplinks" id="toplinks" aria-label="Main">
+      <a href="#new">What's new</a>
+      <a href="#lyrics">Lyrics</a>
+      <a href="#sound">Sound</a>
+      <a href="#how">How it works</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#features">All features</a>
+      <a href="#developer">Developer</a>
     </nav>
+    <a class="btn small" href="#download">Download</a>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="toplinks"><span></span><span></span><span></span></button>
   </header>
 
-  <main>
-    <section class="hero section-shell">
-      <div class="hero-copy reveal">
-        <div class="eyebrow"><i class="status-dot"></i> A desktop music experience <span class="eyebrow-line"></span> VERSION 1.0.2</div>
-        <h1>Music deserves<br><span class="gradient-text">a better light.</span></h1>
-        <p class="hero-lead">Meet Lumen — a native desktop experience for YouTube Music, made for the moments when listening becomes more than just pressing play.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#download">Explore the download <span>↗</span></a>
-          <a class="button button-ghost" href="#experience"><span class="play-triangle">▶</span> Explore Lumen</a>
+  <aside class="dock glass" aria-label="Sections">
+    <span class="dock-pill" aria-hidden="true"></span>
+    <a href="#top" title="Home">⌂<small>Home</small></a>
+    <a href="#new" title="What's new">✦<small>New</small></a>
+    <a href="#colours" title="Colours">◑<small>Colour</small></a>
+    <a href="#lyrics" title="Lyrics">♪<small>Lyrics</small></a>
+    <a href="#playback" title="Playback">▶<small>Play</small></a>
+    <a href="#sound" title="Sound">≋<small>Sound</small></a>
+    <a href="#how" title="How it works">⚙<small>How</small></a>
+    <a href="#gallery" title="Gallery">▣<small>Shots</small></a>
+    <a href="#features" title="All features">≡<small>All</small></a>
+    <a href="#developer" title="Developer">☺<small>Dev</small></a>
+  </aside>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-logo" data-depth="0.25">
+        <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+        <span class="logo huge"><img src="assets/lumen.webp" alt="Lumen app icon"></span>
+      </div>
+      <p class="kicker reveal">Version 1.0.3 · for Windows</p>
+      <h1 class="title" aria-label="Lumen"><span>L</span><span>U</span><span>M</span><span>E</span><span>N</span></h1>
+      <p class="tagline reveal">Your music, <span class="typer" data-words="glowing.|in liquid glass.|word by word.|in the colours of the song.|with fireflies.">glowing.</span></p>
+      <p class="lead reveal">A desktop player for YouTube Music with synced lyrics, a ten-band equalizer, downloads, listen-together rooms and a look that changes with every song.</p>
+      <div class="cta reveal">
+        <a class="btn big magnetic" href="#download">⬇ Download Lumen</a>
+        <a class="btn big ghost magnetic" href="#new">Explore what it does</a>
+      </div>
+      <figure class="hero-shot tilt reveal">
+        <img src="assets/lyrics.webp" alt="Lumen's lyrics screen: a frosted glass lyrics panel beside the song cover, with white fireflies" width="1536" height="816">
+      </figure>
+      <a class="scroll-hint" href="#new" aria-label="Scroll down"><i></i>scroll</a>
+    </section>
+
+    <div class="marquee" aria-hidden="true"><div class="track">
+      <span>Synced lyrics</span><span>✦</span><span>Liquid glass</span><span>✦</span><span>Gapless</span><span>✦</span><span>Crossfade</span><span>✦</span><span>Equalizer</span><span>✦</span><span>Sing mode</span><span>✦</span><span>Downloads</span><span>✦</span><span>Listen together</span><span>✦</span><span>Mini player</span><span>✦</span>
+    </div></div>
+    <div class="marquee reverse" aria-hidden="true"><div class="track">
+      <span>Fireflies</span><span>✦</span><span>Song colours</span><span>✦</span><span>Recap</span><span>✦</span><span>Chromecast</span><span>✦</span><span>AirPlay</span><span>✦</span><span>Music videos</span><span>✦</span><span>Scrobbling</span><span>✦</span><span>Dark &amp; light</span><span>✦</span>
+    </div></div>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <p class="eyebrow reveal">About the app</p>
+      <h2 class="reveal">A music player built to be <mark>looked at</mark> as much as listened to</h2>
+      <p class="wide reveal">Lumen is an unofficial YouTube Music client written in Rust. It draws its own interface instead of wrapping a web page, so glass, glow and motion are part of the app itself. Sign in to bring your library and playlists, or open it and search straight away.</p>
+      <div class="stats">
+        <div class="stat glass reveal"><b data-count="10">0</b><span>equalizer bands</span></div>
+        <div class="stat glass reveal"><b data-count="23">0</b><span>language folders for settings</span></div>
+        <div class="stat glass reveal"><b data-count="256" data-suffix="k">0</b><span>bit/s audio with YouTube Premium</span></div>
+        <div class="stat glass reveal"><b data-count="3">0</b><span>download formats: AAC, Opus, MP3</span></div>
+      </div>
+    </section>
+
+    <!-- NEW -->
+    <section class="section" id="new">
+      <p class="eyebrow reveal">Fresh in this version</p>
+      <h2 class="giant reveal">New in <mark>1.0.3</mark></h2>
+      <div class="new-grid">
+        <div class="side-figure tilt reveal">
+          <img src="assets/sidebar.webp" alt="Lumen sidebar with the Home item selected as a glowing liquid glass pill" width="122" height="816">
         </div>
-        <div class="hero-proof"><div class="proof-avatars"><span>♪</span><span>♫</span><span>✦</span></div><p><strong>One app. Many ways to listen.</strong><br><small>Discovery · Lyrics · Your library · More</small></p></div>
-      </div>
-      <div class="hero-visual reveal reveal-delay">
-        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-        <div class="hero-glow"></div>
-        <div class="app-window">
-          <div class="window-top"><div class="window-lights"><b></b><b></b><b></b></div><span>LUMEN PLAYER</span><span class="window-top-right">● LIVE UI CONCEPT</span></div>
-          <div class="mock-app">
-            <aside class="mock-sidebar"><div class="mock-brand"><img src="assets/lumen.webp" alt=""> Lumen</div><div class="mock-search">⌕ &nbsp; Search music</div><small>DISCOVER</small><div class="mock-nav active">⌂ &nbsp; Home</div><div class="mock-nav">◈ &nbsp; Explore</div><small>YOUR LIBRARY</small><div class="mock-nav">♫ &nbsp; Playlists</div><div class="mock-nav">♡ &nbsp; Liked songs</div><div class="mock-nav">◷ &nbsp; History</div><div class="mock-nav">⇩ &nbsp; Downloads</div><div class="mock-sidebar-bottom">⚙ &nbsp; Settings</div></aside>
-            <div class="mock-main"><div class="mock-greeting">Good evening <span>✦</span></div><div class="mock-sub">A little music for wherever you are.</div>
-              <div class="mock-featured"><div class="mock-featured-copy"><small>MADE FOR YOUR MOMENT</small><h3>Find your<br>next favourite.</h3><span class="mock-pill">Explore music ↗</span></div><div class="mock-art art-one"></div></div>
-              <div class="mock-section-head">Made for you <span>See all →</span></div><div class="mock-albums"><div><div class="album-art art-two"></div><b>After Hours</b><small>Album · The Weeknd</small></div><div><div class="album-art art-three"></div><b>Midnight City</b><small>Playlist · Mix</small></div><div><div class="album-art art-four"></div><b>Red Horizon</b><small>Album · Various</small></div></div>
-              <div class="mock-player"><div class="player-track"><div class="tiny-art art-two"></div><span><b>Blinding Lights</b><small>The Weeknd</small></span></div><div class="player-controls"><span>⇄</span><span>◀</span><b>Ⅱ</b><span>▶</span><span>↻</span><div class="mock-progress"><i></i></div></div><div class="player-extra">♫ &nbsp; ▤ &nbsp; ◖</div></div>
-            </div>
-          </div>
+        <div class="new-list">
+          <article class="card glass reveal"><span class="num">✦</span><h3>Liquid glass sidebar</h3><p>Whatever you select turns into a pane of glass: it blurs what is behind it, catches light on top and glows in the colour of the song.</p></article>
+          <article class="card glass reveal"><span class="num">✦</span><h3>Colours that drift, not jump</h3><p>When the next song starts, the background, glows and rings slide slowly from the old cover's colours to the new ones.</p></article>
+          <article class="card glass reveal"><span class="num">✦</span><h3>The icon rush</h3><p>Open Settings and the app icon flies out of the screen towards you once, with two echoes trailing behind.</p>
+            <button class="btn ghost" type="button" id="rushBtn">⚙ Try it here</button></article>
+          <article class="card glass reveal"><span class="num">✦</span><h3>Still everything from before</h3><p>Frosted glass lyrics, white fireflies, dark, light or system theme, and the lyrics buttons under the cover. Nothing was taken away.</p></article>
         </div>
-        <div class="floating-note note-top"><span class="note-icon">✧</span><span><b>Lyrics that move with you</b><small>Synced. Translated. Personal.</small></span></div>
-        <div class="floating-note note-bottom"><span class="equalizer"><i></i><i></i><i></i><i></i><i></i></span><span><b>Your music, your atmosphere</b><small>Made to feel immersive.</small></span></div>
-      </div>
-      <div class="hero-scroll"><span></span> SCROLL TO DISCOVER</div>
-    </section>
-
-    <section class="ticker" aria-label="Lumen highlights"><div class="ticker-track"><span>LISTEN DEEPER</span><i>✦</i><span>FEEL EVERY LINE</span><i>✦</i><span>MAKE IT YOURS</span><i>✦</i><span>STAY IN THE MOMENT</span><i>✦</i><span>LISTEN DEEPER</span><i>✦</i><span>FEEL EVERY LINE</span><i>✦</i><span>MAKE IT YOURS</span><i>✦</i><span>STAY IN THE MOMENT</span><i>✦</i></div></section>
-
-    <section class="intro section-shell" id="experience">
-      <div class="section-kicker reveal">01 / THE EXPERIENCE</div>
-      <div class="intro-grid">
-        <div class="reveal"><h2>Not just a player.<br><span class="muted-gradient">A place to get lost in music.</span></h2></div>
-        <div class="intro-text reveal reveal-delay"><p>Lumen brings the familiar world of YouTube Music into a dedicated desktop app, then adds thoughtful tools around the way you listen — from synchronized lyrics and personal listening history to downloads, audio controls and shared sessions.</p><p>It is designed to feel at home on your desktop while keeping the music at the centre of everything.</p></div>
-      </div>
-      <div class="stats-row reveal"><div><strong data-count="1">1</strong><span>focused desktop experience</span></div><div><strong>∞</strong><span>ways to make listening yours</span></div><div><strong>24/7</strong><span>your music, when you want it</span></div><div><strong>1.0.2</strong><span>current app version</span></div></div>
-    </section>
-
-    <section class="feature-section section-shell" id="features">
-      <div class="section-heading reveal"><div><div class="section-kicker">02 / THE TOOLKIT</div><h2>Everything has<br><span class="gradient-text">its own rhythm.</span></h2></div><p>Explore the details that make Lumen more than a window for music. Each tool is built around a real listening moment.</p></div>
-      <div class="feature-grid">
-        <article class="feature-card feature-large reveal"><div class="feature-icon">♫</div><div class="feature-visual visual-discover"><div class="visual-cover cover-red"></div><div class="visual-cover cover-orange"></div><div class="visual-cover cover-violet"></div><div class="visual-caption">YOUR NEXT LISTEN IS WAITING</div></div><div class="feature-copy"><span class="feature-label">01 — DISCOVER</span><h3>Find the sound<br>you didn't know you needed.</h3><p>Explore music, browse moods and genres, discover charts and new releases, and search for songs, albums, artists and podcasts.</p></div></article>
-        <article class="feature-card reveal"><div class="feature-icon">〽</div><div class="feature-visual lyrics-visual"><div class="lyrics-blur"></div><div class="lyric-line">I can see the <b>light</b></div><div class="lyric-line current">Follow it <b>tonight</b><span></span></div><div class="lyric-line">Wherever we go</div><div class="firefly-dot"></div><div class="firefly-dot dot-two"></div></div><div class="feature-copy"><span class="feature-label">02 — LYRICS</span><h3>Every word.<br>Right on the beat.</h3><p>Follow timed lyrics, adjust their timing, explore translations and romanization, copy lines, and enjoy a lyrics view with its own atmosphere.</p></div></article>
-        <article class="feature-card reveal"><div class="feature-icon">◉</div><div class="feature-visual sound-visual"><div class="sound-disc"></div><div class="sound-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>SHAPE YOUR SOUND</span></div><div class="feature-copy"><span class="feature-label">03 — AUDIO</span><h3>Make the sound<br>feel like yours.</h3><p>Fine-tune your listening with equalizer controls, bass, reverb, stereo and playback speed or pitch options.</p></div></article>
-        <article class="feature-card feature-wide reveal"><div class="feature-icon">↗</div><div class="feature-visual jam-visual"><div class="jam-orb orb-a">♫</div><div class="jam-orb orb-b">♪</div><div class="jam-orb orb-c">✦</div><div class="jam-line"></div><span>LISTEN TOGETHER</span></div><div class="feature-copy"><span class="feature-label">04 — LUMEN JAM</span><h3>Press play.<br>Be in the same moment.</h3><p>Create a room or join with a code. Lumen Jam synchronizes the listening session so friends can follow the host, with controls for who can add songs or control playback.</p></div></article>
-        <article class="feature-card reveal"><div class="feature-icon">▤</div><div class="feature-visual recap-visual"><div class="recap-top">YOUR LISTENING RECAP <span>✦</span></div><div class="recap-number">08<span>h</span> 42<span>m</span></div><div class="recap-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="recap-foot">A week in music</div></div><div class="feature-copy"><span class="feature-label">05 — YOUR RECAP</span><h3>Your listening,<br>told as a story.</h3><p>See listening history and personal recaps with top songs, artists, listening patterns and shareable recap designs.</p></div></article>
-        <article class="feature-card reveal"><div class="feature-icon">⇩</div><div class="feature-visual offline-visual"><div class="download-ring">✓</div><div class="offline-title">Saved for later</div><div class="offline-sub">Available on this device</div><div class="offline-progress"><i></i></div><span>OFFLINE LIBRARY</span></div><div class="feature-copy"><span class="feature-label">06 — YOUR LIBRARY</span><h3>Your collection.<br>Close at hand.</h3><p>Keep playlists, liked songs, albums, artists, podcasts, uploads and history together. Download supported tracks and play local downloads offline, even when signed out.</p></div></article>
       </div>
     </section>
 
-    <section class="showcase section-shell">
-      <div class="showcase-head reveal"><div class="section-kicker">03 / DETAILS THAT MATTER</div><h2>Little touches.<br><span class="gradient-text">Big atmosphere.</span></h2></div>
-      <div class="showcase-row">
-        <div class="showcase-art showcase-art-one reveal"><div class="art-sheen"></div><div class="showcase-label">01 / ARTWORK-LED</div><div class="showcase-bigword">FEEL<br>THE<br>COLOUR.</div><div class="showcase-eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-        <div class="showcase-copy reveal reveal-delay"><span class="feature-label">A LIVING INTERFACE</span><h3>The atmosphere<br>moves with the music.</h3><p>Album artwork can shape the app's ambient background, giving the interface a sense of colour that follows what is playing. The result is a listening space that feels connected to the track.</p><ul class="check-list"><li>Artwork-driven colour ambience</li><li>Customizable themes and appearance</li><li>Motion and transitions designed around the interface</li></ul></div>
-      </div>
-      <div class="showcase-row reverse">
-        <div class="showcase-art showcase-art-two reveal"><div class="lyrics-window"><div class="lyrics-window-top">NOW PLAYING <span>•••</span></div><p>When the night gets quiet</p><p class="active-lyric">Let the whole world fade away</p><p>And let the music stay</p><div class="lyric-glow"></div></div><div class="showcase-label">02 / LYRICS SPACE</div></div>
-        <div class="showcase-copy reveal"><span class="feature-label">A MOMENT OF ITS OWN</span><h3>Lyrics, wrapped<br>in a little magic.</h3><p>The lyrics experience combines timed words with a frosted-glass visual treatment and subtle white fireflies. The particles drift, glow and fade gently around the lyrics — a small detail that makes the screen feel alive.</p><ul class="check-list"><li>Soft white glowing firefly particles</li><li>Frosted glass-inspired lyrics surface</li><li>Timed lines, translations and romanization</li></ul></div>
-      </div>
-    </section>
-
-    <section class="feature-ribbon">
-      <div class="section-shell ribbon-inner"><div class="ribbon-copy reveal"><div class="section-kicker">04 / BEYOND THE BASICS</div><h2>Built for the way<br><span class="gradient-text">you actually listen.</span></h2><p>More control when you want it. Less friction when you don't.</p></div><div class="ribbon-list reveal reveal-delay">
-        <div><b>01</b><span><strong>Sing mode</strong><small>Locally processes vocals so you can sing along; the feature runs on your computer.</small></span><i>↗</i></div>
-        <div><b>02</b><span><strong>Comments & related</strong><small>Explore comments, replies, related music and most-replayed moments.</small></span><i>↗</i></div>
-        <div><b>03</b><span><strong>Playback tools</strong><small>Queue management, shuffle, repeat, sleep timer, looping and crossfade-style transitions.</small></span><i>↗</i></div>
-        <div><b>04</b><span><strong>Desktop integration</strong><small>Mini player, picture-in-picture, keyboard shortcuts, media keys and system tray support.</small></span><i>↗</i></div>
-        <div><b>05</b><span><strong>Connect your setup</strong><small>Support for Discord Rich Presence, Chromecast and AirPlay integrations.</small></span><i>↗</i></div>
-        <div><b>06</b><span><strong>Move your music</strong><small>Playlist transfer tools and options to import or export playlist data.</small></span><i>↗</i></div>
-      </div></div>
-    </section>
-
-    <section class="how-section section-shell" id="how-it-works">
-      <div class="section-heading reveal"><div><div class="section-kicker">05 / GETTING STARTED</div><h2>Three steps.<br><span class="gradient-text">Then press play.</span></h2></div><p>Getting into your music should feel simple. Here's the basic flow for using Lumen.</p></div>
-      <div class="steps-grid">
-        <article class="step-card reveal"><span class="step-number">01</span><div class="step-symbol">⇩</div><h3>Install Lumen</h3><p>Download the Windows installer from the official release page and follow the setup prompts.</p><div class="step-line"></div></article>
-        <article class="step-card reveal reveal-delay"><span class="step-number">02</span><div class="step-symbol">◎</div><h3>Open and sign in</h3><p>Launch Lumen. Sign in with Google if you want your YouTube Music home feed, library and likes.</p><div class="step-line"></div></article>
-        <article class="step-card reveal reveal-delay-two"><span class="step-number">03</span><div class="step-symbol">♫</div><h3>Find your flow</h3><p>Search, explore, play your library, open lyrics or personalize your listening settings.</p><div class="step-line"></div></article>
-      </div>
-      <div class="note-panel reveal"><span>ⓘ</span><p><strong>A quick note:</strong> Lumen is a desktop client for YouTube Music, not a music catalogue or streaming service of its own. Music availability, account features and some integrations depend on YouTube, your account, network access and the relevant device or service.</p></div>
-    </section>
-
-    <section class="gallery-section section-shell">
-      <div class="section-heading reveal"><div><div class="section-kicker">06 / TAKE A CLOSER LOOK</div><h2>A desktop space<br><span class="gradient-text">with personality.</span></h2></div><p>These interface illustrations are visual previews of Lumen's experience, not screenshots of a live session.</p></div>
-      <div class="gallery-grid">
-        <div class="gallery-card gallery-main reveal"><div class="gallery-screen screen-home"><div class="screen-sidebar"><img src="assets/lumen.webp" alt=""><i></i><i></i><i></i><i></i><i></i></div><div class="screen-content"><small>YOUR MUSIC</small><h3>Find your<br>next favourite.</h3><div class="screen-covers"><b></b><b></b><b></b><b></b></div><div class="screen-lines"></div></div></div><span>HOME & DISCOVERY</span></div>
-        <div class="gallery-card reveal reveal-delay"><div class="gallery-screen screen-lyrics"><small>NOW PLAYING</small><div class="screen-lyric">I was looking for a sign</div><div class="screen-lyric active">And then I found the light</div><div class="screen-lyric">Somewhere in the night</div><div class="screen-particles">✦ · · ✧ · ✦</div></div><span>LYRICS & FIRELIGHT</span></div>
-        <div class="gallery-card reveal"><div class="gallery-screen screen-settings"><small>SETTINGS</small><h3>Make it yours.</h3><div class="setting-row"><span>Appearance</span><b>Dark ◉</b></div><div class="setting-row"><span>Motion</span><b>On ✓</b></div><div class="setting-row"><span>Audio</span><b>Personalized ↗</b></div><div class="setting-row"><span>Shortcuts</span><b>Configure ↗</b></div></div><span>SETTINGS & PERSONALIZATION</span></div>
+    <!-- COLOUR DEMO -->
+    <section class="section" id="colours">
+      <p class="eyebrow reveal">Try it</p>
+      <h2 class="reveal">The whole theme follows the <mark>song</mark></h2>
+      <p class="wide reveal">Pick a song below and watch this page change the way the app does. In Lumen the colours come from the cover art, and you can switch this off under Settings › Appearance.</p>
+      <div class="player glass reveal">
+        <div class="disc"><span></span></div>
+        <div class="player-info">
+          <h3 id="demoTitle">Midnight Lanterns</h3>
+          <p>Demo song</p>
+          <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="songs" role="group" aria-label="Demo songs">
+          <button type="button" class="on" aria-pressed="true" data-name="Midnight Lanterns" data-a="#ff2443" data-b="#7a001f">Midnight Lanterns</button>
+          <button type="button" aria-pressed="false" data-name="Ocean Static" data-a="#1ea7ff" data-b="#06306b">Ocean Static</button>
+          <button type="button" aria-pressed="false" data-name="Violet Hour" data-a="#b14bff" data-b="#3a0a6b">Violet Hour</button>
+          <button type="button" aria-pressed="false" data-name="Golden Road" data-a="#ffae1f" data-b="#6b3500">Golden Road</button>
+          <button type="button" aria-pressed="false" data-name="Green Signal" data-a="#22e08a" data-b="#00512f">Green Signal</button>
+        </div>
       </div>
     </section>
 
-    <section class="faq-section section-shell">
-      <div class="section-heading reveal"><div><div class="section-kicker">07 / GOOD TO KNOW</div><h2>Questions, meet<br><span class="gradient-text">clear answers.</span></h2></div><p>A few useful details before you get started with Lumen.</p></div>
-      <div class="faq-list reveal">
-        <details><summary>What is Lumen? <span>＋</span></summary><p>Lumen is a native desktop client for YouTube Music. It brings music discovery, your library and playback together with additional desktop-focused listening tools.</p></details>
-        <details><summary>Do I need to sign in? <span>＋</span></summary><p>You can explore the app, but signing in with Google is needed for account-based features such as your home feed, library and likes. The app's settings describe how account data is stored on your device.</p></details>
-        <details><summary>Can I listen offline? <span>＋</span></summary><p>Lumen has a downloads area for songs saved on the computer. Those local files can be played offline and without signing in. Availability of downloads depends on the track and app functionality.</p></details>
-        <details><summary>Does Lumen have lyrics and karaoke-style tools? <span>＋</span></summary><p>Yes. Lumen includes timed lyrics features, translation and romanization options, plus Sing mode, which processes vocals locally on the computer after its one-time model download.</p></details>
-        <details><summary>Can friends listen together? <span>＋</span></summary><p>Yes. Lumen Jam lets a host create a room and share its code. Friends can join the room and follow synchronized playback, subject to the host's room controls.</p></details>
-        <details><summary>Is Lumen available for Windows? <span>＋</span></summary><p>This website's download section is set up for the Windows installer. Check the official release page for the current installer and platform details.</p></details>
+    <!-- LYRICS -->
+    <section class="section" id="lyrics">
+      <p class="eyebrow reveal">Lyrics</p>
+      <h2 class="giant reveal">Sing along, <mark>word by word</mark></h2>
+      <div class="split">
+        <div class="karaoke glass reveal" aria-label="Lyrics animation demo">
+          <p>A lantern by the window</p>
+          <p>Waiting for the evening rain</p>
+          <p>Softly the city is humming</p>
+          <p>Every little light knows your name</p>
+          <p>Carry me over the river</p>
+          <p>Home before the morning came</p>
+        </div>
+        <ul class="ticks">
+          <li class="reveal"><b>Synced lyrics</b>, line by line or word by word where the source has it.</li>
+          <li class="reveal"><b>Several sources</b>, including Better Lyrics, Unison, LRCLIB and NetEase.</li>
+          <li class="reveal"><b>Romanization and translation</b>. Japanese rōmaji is worked out on your own computer.</li>
+          <li class="reveal"><b>Your style</b>: font, size, weight and a timing offset when a line runs early or late.</li>
+          <li class="reveal"><b>Frosted glass</b> behind the words, so the cover shows through, blurred.</li>
+          <li class="reveal"><b>Up next and Related</b> one click away, with the buttons under the cover.</li>
+        </ul>
+      </div>
+      <figure class="shot tilt reveal">
+        <img src="assets/lyrics.webp" alt="Lumen lyrics screen" loading="lazy" width="1536" height="816">
+        <figcaption>The lyrics screen: frosted panel, cover rings and fireflies.</figcaption>
+      </figure>
+    </section>
+
+    <!-- SING -->
+    <section class="section center" id="sing">
+      <p class="eyebrow reveal">Sing mode</p>
+      <h2 class="reveal">Turn the singer down. <mark>Take the mic.</mark></h2>
+      <p class="wide reveal">Sing lowers the vocals on the song you are playing. Choose to quieten every voice or only the lead. It needs a one-time model download.</p>
+      <div class="wave reveal" aria-hidden="true"></div>
+    </section>
+
+    <!-- PLAYBACK -->
+    <section class="section" id="playback">
+      <p class="eyebrow reveal">Playback</p>
+      <h2 class="giant reveal">The music <mark>never trips</mark></h2>
+      <div class="grid">
+        <article class="card glass reveal"><h3>Gapless</h3><p>Songs follow each other without a pause between them.</p></article>
+        <article class="card glass reveal"><h3>Crossfade</h3><p>Blend one song into the next: linear, smooth or bass swap. It can also fade when you skip.</p></article>
+        <article class="card glass reveal"><h3>Skip silence</h3><p>Jumps over the quiet stretches.</p></article>
+        <article class="card glass reveal"><h3>Autoplay</h3><p>Keeps playing similar songs when your queue ends.</p></article>
+        <article class="card glass reveal"><h3>Smart shuffle</h3><p>Mixes songs like the one playing into your shuffled queue.</p></article>
+        <article class="card glass reveal"><h3>Speed and pitch</h3><p>Change speed, keep the pitch, transpose, add reverb or bass boost. Podcasts have their own speed.</p></article>
+        <article class="card glass reveal"><h3>Resume</h3><p>Carry on from where you left off when the app opens.</p></article>
+        <article class="card glass reveal"><h3>Gentle pause</h3><p>Fades out on pause, and can hide explicit songs.</p></article>
+      </div>
+      <div class="xfade glass reveal">
+        <h3>How a crossfade works</h3>
+        <svg viewBox="0 0 800 200" role="img" aria-label="One song fading out while the next fades in">
+          <path class="out" d="M0 30 H280 C400 30 400 180 520 180 H800"/>
+          <path class="in" d="M0 180 H280 C400 180 400 30 520 30 H800"/>
+          <line class="head" x1="0" x2="0" y1="10" y2="195"/>
+        </svg>
+        <p><span class="key-out">Current song</span> fades out while the <span class="key-in">next song</span> fades in.</p>
+      </div>
+      <figure class="shot tilt reveal">
+        <img src="assets/playback.webp" alt="Playback settings in Lumen" loading="lazy" width="1536" height="816">
+        <figcaption>Playback settings.</figcaption>
+      </figure>
+    </section>
+
+    <!-- SOUND -->
+    <section class="section" id="sound">
+      <p class="eyebrow reveal">Sound</p>
+      <h2 class="giant reveal">Shape it until it feels <mark>right</mark></h2>
+      <p class="wide reveal">Drag the ten sliders to see how an equalizer bends the sound. This is a picture of the idea; the real one is inside the app.</p>
+      <div class="eq glass reveal">
+        <canvas id="eqCurve" aria-hidden="true"></canvas>
+        <div class="sliders" id="sliders"></div>
+        <div class="presets">
+          <button type="button" data-eq="0,0,0,0,0,0,0,0,0,0">Flat</button>
+          <button type="button" data-eq="8,7,5,3,1,0,0,0,0,0">Bass</button>
+          <button type="button" data-eq="-2,-1,0,2,4,5,4,2,0,-1">Vocals</button>
+          <button type="button" data-eq="0,0,0,0,0,1,3,5,7,8">Treble</button>
+          <button type="button" data-eq="6,5,2,-1,-3,-2,1,4,6,7">Party</button>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card glass reveal"><h3>Loudness</h3><p>Normalization set to Quiet, Normal, Loud or Off, so songs sit at a similar level.</p></article>
+        <article class="card glass reveal"><h3>Headphone crossfeed</h3><p>Makes hard-panned stereo easier on the ears.</p></article>
+        <article class="card glass reveal"><h3>Mono and balance</h3><p>One earbud, or one ear stronger than the other? Set it.</p></article>
+        <article class="card glass reveal"><h3>Prevent clipping</h3><p>Turns things down by as much as your boosts add.</p></article>
+        <article class="card glass reveal"><h3>Any output</h3><p>Pick the device, or switch between two pinned ones with a shortcut.</p></article>
+        <article class="card glass reveal"><h3>Speakers on your network</h3><p>Play to Chromecast and AirPlay speakers. Searching for them is opt-in.</p></article>
+      </div>
+      <figure class="shot tilt reveal">
+        <img src="assets/equalizer.webp" alt="Equalizer settings in Lumen" loading="lazy" width="1536" height="816">
+        <figcaption>The equalizer, with fireflies drifting over Settings.</figcaption>
+      </figure>
+    </section>
+
+    <!-- LIBRARY -->
+    <section class="section" id="library">
+      <p class="eyebrow reveal">Library and more</p>
+      <h2 class="giant reveal">Keep it, share it, <mark>remember it</mark></h2>
+      <div class="rows">
+        <div class="row reveal"><span class="big-icon">⬇</span><div><h3>Downloads and offline</h3><p>Save songs as AAC, Opus or MP3, sort them into folders, and keep playlists downloaded as they change.</p></div></div>
+        <div class="row reveal right"><span class="big-icon">👥</span><div><h3>Listen together</h3><p>Start a room, share the code or link, and decide what guests can control. The queue can take turns between listeners.</p></div></div>
+        <div class="row reveal"><span class="big-icon">📊</span><div><h3>Recap</h3><p>Your listening story, made from history kept on your own computer.</p></div></div>
+        <div class="row reveal right"><span class="big-icon">🔁</span><div><h3>Spotify transfer</h3><p>Bring your playlists across.</p></div></div>
+        <div class="row reveal"><span class="big-icon">🎬</span><div><h3>Music videos and animated covers</h3><p>Watch the video, skip non-music parts with SponsorBlock, read the comments tab.</p></div></div>
+        <div class="row reveal right"><span class="big-icon">📱</span><div><h3>Lumen Link</h3><p>An encrypted, opt-in connection to your phone on the same network.</p></div></div>
+        <div class="row reveal"><span class="big-icon">🔎</span><div><h3>Recognize a song <em>(experimental)</em></h3><p>Identifies music playing around you, using Shazam through an unofficial route.</p></div></div>
+      </div>
+      <figure class="mini-figure reveal">
+        <img src="assets/mini.webp" alt="Lumen mini player" loading="lazy" width="400" height="112">
+        <figcaption>The mini player. Press <kbd>Ctrl</kbd> + <kbd>M</kbd>.</figcaption>
+      </figure>
+    </section>
+
+    <!-- LOOK -->
+    <section class="section" id="look">
+      <p class="eyebrow reveal">Look and feel</p>
+      <h2 class="reveal">Glass, glow and <mark>fireflies</mark></h2>
+      <div class="grid">
+        <article class="card glass reveal"><h3>Frosted glass</h3><p>What is behind shows through, softly blurred.</p></article>
+        <article class="card glass reveal"><h3>White fireflies</h3><p>They fly out when you open lyrics or Settings. Turning animations off stops them.</p></article>
+        <article class="card glass reveal"><h3>Dark, light, system</h3><p>Pick one, or follow your computer. The lyrics screen stays dark over the artwork.</p></article>
+        <article class="card glass reveal"><h3>Fonts and zoom</h3><p>Use a font from your PC and make everything bigger or smaller.</p></article>
+        <article class="card glass reveal"><h3>Visualizer</h3><p>Motion that pulses with the music.</p></article>
+        <article class="card glass reveal"><h3>Your language</h3><p>Choose the app's language, and the language song titles arrive in.</p></article>
+      </div>
+      <figure class="shot tilt reveal">
+        <img src="assets/appearance.webp" alt="Appearance settings with the theme selector and song colours switch" loading="lazy" width="1536" height="816">
+        <figcaption>Appearance: theme, song colours, font and zoom.</figcaption>
+      </figure>
+    </section>
+
+    <!-- HOW -->
+    <section class="section" id="how">
+      <p class="eyebrow reveal">How it works</p>
+      <h2 class="giant reveal">From a search to <mark>a glowing screen</mark></h2>
+      <ol class="timeline">
+        <li class="reveal"><h3>You search or open your library</h3><p>Lumen asks YouTube Music for songs, albums, artists and playlists. Signing in brings your own.</p></li>
+        <li class="reveal"><h3>The audio streams in</h3><p>The song is fetched and decoded inside the app. The next one is readied, so there is no gap.</p></li>
+        <li class="reveal"><h3>Your sound settings apply</h3><p>Loudness, equalizer, crossfade and the rest shape what you hear before it reaches your speakers.</p></li>
+        <li class="reveal"><h3>The cover paints the app</h3><p>Three colours are picked from the artwork and spread across backgrounds, rings and glows, fading in slowly.</p></li>
+        <li class="reveal"><h3>Lyrics arrive and keep time</h3><p>Lumen asks its lyric sources, then highlights each line or word as it is sung.</p></li>
+        <li class="reveal"><h3>The rest of your desktop joins in</h3><p>Media keys, tray, notifications, Discord status, Last.fm and ListenBrainz scrobbling, and Stream Deck.</p></li>
+      </ol>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section" id="gallery">
+      <p class="eyebrow reveal">Screenshots</p>
+      <h2 class="giant reveal">See it <mark>glow</mark></h2>
+      <p class="wide reveal">Real screens from Lumen 1.0.3, with demo songs and artwork. Click one to enlarge it.</p>
+      <div class="gallery">
+        <button type="button" class="pic tilt reveal wide-pic"><img src="assets/lyrics.webp" alt="Lyrics" loading="lazy"><span>Lyrics</span></button>
+        <button type="button" class="pic tilt reveal"><img src="assets/upnext.webp" alt="Up next queue" loading="lazy"><span>Up next</span></button>
+        <button type="button" class="pic tilt reveal"><img src="assets/cover.webp" alt="Now playing artwork" loading="lazy"><span>Artwork</span></button>
+        <button type="button" class="pic tilt reveal"><img src="assets/general.webp" alt="General settings" loading="lazy"><span>Settings</span></button>
+        <button type="button" class="pic tilt reveal"><img src="assets/appearance.webp" alt="Appearance settings" loading="lazy"><span>Appearance</span></button>
+        <button type="button" class="pic tilt reveal"><img src="assets/equalizer.webp" alt="Equalizer" loading="lazy"><span>Equalizer</span></button>
+        <button type="button" class="pic tilt reveal"><img src="assets/playback.webp" alt="Playback settings" loading="lazy"><span>Playback</span></button>
+        <button type="button" class="pic tilt reveal"><img src="assets/settings-rush.webp" alt="The app icon rushing out as Settings opens" loading="lazy"><span>Icon rush</span></button>
       </div>
     </section>
 
-    <section class="download-section section-shell" id="download">
-      <div class="download-glow"></div><div class="download-card reveal">
-        <div class="download-icon"><img src="assets/lumen.webp" alt="Lumen icon"></div><div class="section-kicker">08 / YOUR NEXT LISTEN STARTS HERE</div>
-        <h2>Turn the volume up<br><span class="gradient-text">on your experience.</span></h2>
-        <p>Bring Lumen to your desktop and make room for a different kind of listening.</p>
-        <a class="button button-primary download-button" id="downloadButton" href="https://github.com/Lumen-in/Lumen-in.github.io/releases/download/v1.0.2/Lumen-Setup.exe" target="_blank" rel="noopener">Download Lumen for Windows <span>↓</span></a>
-        <small class="download-version">CURRENT VERSION · 1.0.2</small>
-        <div class="download-meta"><span>◈ Desktop app</span><span>✦ Version 1.0.2</span><span>↗ Official release page</span></div>
+    <!-- SHORTCUTS -->
+    <section class="section center" id="shortcuts">
+      <p class="eyebrow reveal">Shortcuts</p>
+      <h2 class="reveal">Fingers on the <mark>keys</mark></h2>
+      <p class="wide reveal">These are the app's shortcuts. Press one now and its card lights up.</p>
+      <div class="keys">
+        <div class="keycard glass reveal" data-key="space"><kbd>Space</kbd><span>Play / pause</span></div>
+        <div class="keycard glass reveal" data-key="n"><kbd>N</kbd><span>Now playing</span></div>
+        <div class="keycard glass reveal" data-key="l"><kbd>L</kbd><span>Lyrics</span></div>
+        <div class="keycard glass reveal" data-key="q"><kbd>Q</kbd><span>Queue</span></div>
+        <div class="keycard glass reveal" data-key="f"><kbd>F</kbd><span>Full screen</span></div>
+        <div class="keycard glass reveal" data-key="+"><kbd>+</kbd><span>Like the song</span></div>
+        <div class="keycard glass reveal" data-key="arrows"><kbd>← →</kbd><span>5 seconds back or forward</span></div>
+        <div class="keycard glass reveal" data-key="digits"><kbd>0 – 9</kbd><span>Jump through the song</span></div>
+        <div class="keycard glass reveal" data-key="ctrl+k"><kbd>Ctrl K</kbd><span>Command palette</span></div>
+        <div class="keycard glass reveal" data-key="ctrl+f"><kbd>Ctrl F</kbd><span>Search</span></div>
+        <div class="keycard glass reveal" data-key="ctrl+m"><kbd>Ctrl M</kbd><span>Mini player</span></div>
       </div>
     </section>
 
-    <section class="developer-section section-shell" id="developer">
-      <div class="section-kicker reveal">09 / THE DEVELOPER</div>
-      <div class="developer-card reveal">
-        <div class="developer-orbit"></div><div class="developer-mark">L<span>.</span></div>
-        <div class="developer-copy"><span class="feature-label">DESIGNED & DEVELOPED BY</span><h2>RISHABH<br><span class="gradient-text">SAH.</span></h2><p>Building Lumen with a simple idea in mind: the everyday experience of listening to music can feel more personal, expressive and thoughtfully designed.</p><div class="developer-links"><a href="https://github.com/Lumen-in" target="_blank" rel="noopener">GitHub profile ↗</a><a href="https://lumen-in.github.io/" target="_blank" rel="noopener">Lumen website ↗</a></div></div>
-        <div class="developer-side"><span>INDEPENDENT PROJECT</span><b>MADE WITH<br>CARE<span> ✦</span></b><small>LUMEN · 1.0.2</small></div>
+    <!-- ALL FEATURES -->
+    <section class="section" id="features">
+      <p class="eyebrow reveal">The complete list</p>
+      <h2 class="giant reveal">Every <mark>feature</mark></h2>
+      <input type="search" id="filter" class="filter glass" placeholder="Search features, e.g. lyrics" aria-label="Search features">
+      <ul class="chips" id="chips">
+        <li>Search songs, albums, artists</li><li>Your library and playlists</li><li>Explore and new releases</li><li>Command palette</li>
+        <li>Gapless playback</li><li>Crossfade</li><li>Skip silence</li><li>Autoplay similar songs</li><li>Smart shuffle</li><li>Up next queue</li><li>Resume on open</li><li>Hide explicit songs</li><li>Playback speed</li><li>Keep pitch</li><li>Transpose</li><li>Reverb</li><li>Bass boost</li><li>Separate podcast speed</li><li>Fade on pause</li>
+        <li>Ten-band equalizer</li><li>Loudness normalization</li><li>Prevent clipping</li><li>Headphone crossfeed</li><li>Mono and balance</li><li>Output device choice</li><li>Chromecast speakers</li><li>AirPlay speakers</li>
+        <li>Synced lyrics</li><li>Word-by-word lyrics</li><li>Lyrics romanization</li><li>Lyrics translation</li><li>Lyrics fonts and size</li><li>Lyrics timing offset</li><li>Sing mode (vocals down)</li>
+        <li>Downloads for offline</li><li>AAC, Opus and MP3</li><li>Keep playlists downloaded</li><li>Listen together rooms</li><li>Recap of your listening</li><li>Spotify transfer</li><li>Recognize song (experimental)</li>
+        <li>Music videos</li><li>SponsorBlock skipping</li><li>Animated covers</li><li>Comments tab</li>
+        <li>Mini player</li><li>System media controls</li><li>Tray icon</li><li>Notifications</li><li>Global shortcuts</li><li>Discord status</li><li>Last.fm scrobbling</li><li>ListenBrainz scrobbling</li><li>Stream Deck</li><li>Lumen Link for phones</li><li>Proxy support</li>
+        <li>Liquid glass sidebar</li><li>Frosted glass lyrics</li><li>Song cover colours</li><li>Slow colour transitions</li><li>White fireflies</li><li>Settings icon rush</li><li>Dark, light and system theme</li><li>Custom fonts</li><li>Zoom</li><li>Visualizer</li>
+      </ul>
+      <p class="none" id="none" hidden>No feature matches that word.</p>
+    </section>
+
+    <!-- DOWNLOAD -->
+    <section class="section center" id="download">
+      <span class="logo huge floaty reveal"><img src="assets/lumen.webp" alt=""></span>
+      <h2 class="giant reveal">Get <mark>Lumen 1.0.3</mark></h2>
+      <div class="cta reveal">
+        <a class="btn big magnetic" href="https://github.com/Lumen-in/Lumen-in.github.io/releases/download/v1.0.3/Lumen-Setup.1.exe" download>⬇ Download for Windows</a>
+        <a class="btn big ghost magnetic" href="https://github.com/Lumen-in/Lumen-in.github.io" download>Source code</a>
+      </div>
+      <div class="grid steps">
+        <article class="card glass reveal"><span class="num">1</span><h3>Download</h3><p>Get <code>Lumen-Setup.exe</code>.</p></article>
+        <article class="card glass reveal"><span class="num">2</span><h3>Install</h3><p>Open it and follow the steps. If Windows warns about an unknown publisher, check you downloaded it from this site before choosing to run it.</p></article>
+        <article class="card glass reveal"><span class="num">3</span><h3>Play</h3><p>Open Lumen, sign in if you want your library, and press play.</p></article>
       </div>
     </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <p class="eyebrow reveal">Questions</p>
+      <h2 class="reveal">Good to <mark>know</mark></h2>
+      <div class="faq">
+        <details class="glass reveal"><summary>Is Lumen made by YouTube or Google?</summary><p>No. It is an unofficial client and is not connected with or approved by YouTube or Google.</p></details>
+        <details class="glass reveal"><summary>Do I need to sign in?</summary><p>No, you can search and play without it. Signing in brings your own library and playlists.</p></details>
+        <details class="glass reveal"><summary>Do I need YouTube Premium?</summary><p>Not to use the app. The higher 256 kbit/s audio needs Premium.</p></details>
+        <details class="glass reveal"><summary>Why can I not see the blur?</summary><p>Frosted glass needs OpenGL and the Frosted panels option switched on.</p></details>
+        <details class="glass reveal"><summary>Can I turn the animations off?</summary><p>Yes. With animations off, the fireflies, icon rush and colour fades stop.</p></details>
+        <details class="glass reveal"><summary>Where is my listening history kept?</summary><p>On your computer. You can switch it off or clear it in Settings.</p></details>
+        <details class="glass reveal"><summary>Can I see the code?</summary><p>Yes. Lumen is licensed under GPL-3.0, and the source is in the download section.</p></details>
+      </div>
+    </section>
+
+    <!-- DEVELOPER -->
+    <section class="section center" id="developer">
+      <p class="eyebrow reveal">Developer</p>
+      <div class="dev glass tilt reveal">
+        <div class="avatar" aria-hidden="true"><span>RS</span></div>
+        <h2 class="dev-name">RISHABH SAH</h2>
+        <p class="dev-role">Developer of Lumen</p>
+        <p>Lumen is shaped around one idea: a music player should feel alive. The glass, the fireflies and the colours that follow each song are there so that opening it feels like something.</p>
+        <div class="dev-tags"><span>Design</span><span>Features</span><span>Lumen 1.0.3</span></div>
+      </div>
+    </section>
+
   </main>
 
-  <footer class="site-footer"><div class="footer-top"><a class="brand" href="#top"><img src="assets/lumen.webp" alt=""><span>LUMEN</span></a><p>Music, in a different light.</p><a class="back-top" href="#top">BACK TO TOP ↑</a></div><div class="footer-bottom"><span>© <span id="year"></span> Lumen · Developed by RISHABH SAH</span><span>Not affiliated with YouTube or Google.</span><span>BUILT AROUND THE MUSIC <b>✦</b></span></div></footer>
-  <div class="scroll-progress" id="scrollProgress"></div>
+  <footer>
+    <span class="logo small"><img src="assets/lumen.webp" alt=""></span>
+    <p><strong>Lumen 1.0.3</strong> · Developed by Rishabh Sah</p>
+    <p class="fine">Lumen is a modified version of an open-source project and is licensed under GPL-3.0. Original credits are kept in the NOTICE file.<br>Unofficial client. Not affiliated with YouTube or Google. All product names belong to their owners.</p>
+    <a href="#top" class="btn ghost small">Back to top ↑</a>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot" hidden>
+    <button type="button" class="lb-close" aria-label="Close">×</button>
+    <button type="button" class="lb-nav prev" aria-label="Previous">‹</button>
+    <img alt="">
+    <button type="button" class="lb-nav next" aria-label="Next">›</button>
+  </div>
+
+  <div class="rush" id="rush" aria-hidden="true">
+    <span class="logo"><img src="assets/lumen.webp" alt=""></span>
+    <span class="logo"><img src="assets/lumen.webp" alt=""></span>
+    <span class="logo"><img src="assets/lumen.webp" alt=""></span>
+  </div>
 </body>
 </html>
