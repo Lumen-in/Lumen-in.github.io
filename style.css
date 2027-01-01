@@ -288,3 +288,28 @@ footer small a{text-decoration:underline}
   #flies,#cursorGlow{display:none}
 }
 main{overflow-x:clip}
+
+
+/* ---------- Android ---------- */
+.android{background:linear-gradient(120deg,#12805c,#05503b);border:1px solid rgba(255,255,255,.18)}
+.btn.android:hover{box-shadow:0 0 34px rgba(46,230,160,.6)}
+.phones{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.phones .shot{width:calc((100% - 72px)/5);aspect-ratio:9/19.5;border-radius:28px;cursor:zoom-in}
+.phones .shot.missing::after{overflow-wrap:anywhere}
+.phones figcaption{left:50%;transform:translateX(-50%);white-space:nowrap}
+.buttons.center{justify-content:center;margin-top:40px}
+.credits{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:800px;margin:0 auto}
+.credits ol{padding-left:20px;color:var(--dim)}
+.credits li::marker{color:var(--red);font-weight:700}
+.os{margin-top:24px;font-size:18px;letter-spacing:2px}
+.cta .os+ol{margin-top:12px}
+
+@media (min-width:921px) and (max-width:1080px){
+  #links a{padding-inline:8px;font-size:13px}
+  .brand{letter-spacing:2px}
+}
+@media (max-width:920px){.phones .shot{width:calc((100% - 36px)/3)}}
+@media (max-width:560px){
+  .phones .shot{width:calc((100% - 18px)/2)}
+  .credits{grid-template-columns:1fr}
+}
