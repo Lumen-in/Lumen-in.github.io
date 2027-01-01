@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LUMEN 6.7 — Music that glows</title>
-<meta name="description" content="Lumen 6.7: a YouTube Music desktop player with living gradients, liquid glass, glowing synced lyrics and fireflies.">
+<meta name="description" content="Lumen 6.7: a YouTube Music desktop player with living gradients, liquid glass, glowing synced lyrics and fireflies. Available for both Windows and Android 12+.">
 <link rel="icon" href="assets/lumen.webp">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -32,6 +32,7 @@
     <a href="#app">The app</a>
     <a href="#features">Features</a>
     <a href="#gallery">Gallery</a>
+    <a href="#android">Android</a>
     <a href="#download">Download</a>
     <a href="#developer">Developer</a>
   </nav>
@@ -42,12 +43,13 @@
 <!-- HERO -->
 <section class="hero">
   <div class="hero-text">
-    <p class="badge glass reveal"><span class="live"></span> Version 6.7 is here · Windows</p>
+    <p class="badge glass reveal"><span class="live"></span> Version 6.7 is here · Windows &amp; Android 12+</p>
     <h1 class="title" data-split>LUMEN</h1>
     <h2 class="typed"><span id="typed"></span><span class="caret">|</span></h2>
-    <p class="lead reveal">A desktop player for YouTube Music that moves with your song. Colours flow from the cover, lyrics glow as they are sung, and fireflies drift through the glass.</p>
+    <p class="lead reveal">A desktop player for YouTube Music that moves with your song. Colours flow from the cover, lyrics glow as they are sung, and fireflies drift through the glass. Available for both Windows and Android 12+. This app is built in Rust.</p>
     <div class="buttons reveal">
       <a class="btn primary magnetic" href="https://github.com/Lumen-in/Lumen-in.github.io/releases/download/v0.6.7/Lumen-Setup6.7.exe"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>Download 6.7</a>
+      <a class="btn android magnetic" href="https://github.com/Lumen-in/Lumen-in.github.io/releases/download/v6.7.0/Lumen6.7.apk"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>Download for Android</a>
       <a class="btn glass magnetic" href="https://github.com/Lumen-in/Lumen-in.github.io" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></svg>Source code</a>
       <a class="btn glass magnetic" href="https://github.com/Lumen-in" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Developer GitHub</a>
       <a class="btn discord magnetic" href="https://discord.gg/FzWUV5kKe" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M8 7c3-1 5-1 8 0l2-1c2 3 3 7 3 11l-4 2-1-2c-3 1-5 1-8 0l-1 2-4-2c0-4 1-8 3-11z"/><circle cx="9" cy="12.5" r="1"/><circle cx="15" cy="12.5" r="1"/></svg>Join Discord</a>
@@ -190,19 +192,59 @@
   </div>
 </section>
 
+<!-- ANDROID -->
+<section id="android">
+  <h2 class="heading reveal">Lumen on <em>Android</em></h2>
+  <p class="sub reveal">Now available for both Windows and Android 12+. Tap a picture to see it large.</p>
+  <div class="phones">
+    <figure class="shot reveal tilt" style="--d:0.00s"><img src="assets/android-home.webp" alt="Lumen on Android: Home" data-name="android-home.webp"><figcaption>Home</figcaption></figure>
+    <figure class="shot reveal tilt" style="--d:0.08s"><img src="assets/android-nowplaying.webp" alt="Lumen on Android: Now playing" data-name="android-nowplaying.webp"><figcaption>Now playing</figcaption></figure>
+    <figure class="shot reveal tilt" style="--d:0.16s"><img src="assets/android-lyrics.webp" alt="Lumen on Android: Lyrics" data-name="android-lyrics.webp"><figcaption>Lyrics</figcaption></figure>
+    <figure class="shot reveal tilt" style="--d:0.24s"><img src="assets/android-search.webp" alt="Lumen on Android: Search" data-name="android-search.webp"><figcaption>Search</figcaption></figure>
+    <figure class="shot reveal tilt" style="--d:0.32s"><img src="assets/android-jam.webp" alt="Lumen on Android: Jam" data-name="android-jam.webp"><figcaption>Jam</figcaption></figure>
+  </div>
+  <div class="buttons center reveal">
+    <a class="btn android big magnetic" href="https://github.com/Lumen-in/Lumen-in.github.io/releases/download/v6.7.0/Lumen6.7.apk"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>Download for Android</a>
+  </div>
+</section>
+
+<!-- BITCHORD CREDITS -->
+<section id="credits">
+  <h2 class="heading reveal">Built with help from <em>BitChord</em></h2>
+  <p class="sub reveal">The BitChord parts used in each Lumen app.</p>
+  <div class="credits">
+    <article class="card glass spot reveal left">
+      <h3>Desktop app</h3>
+      <ol><li>Listen Together server</li><li>Home UI design (only a little)</li></ol>
+    </article>
+    <article class="card glass spot reveal right">
+      <h3>Android app</h3>
+      <ol><li>Listen Together server</li></ol>
+    </article>
+  </div>
+</section>
+
 <!-- DOWNLOAD -->
 <section id="download">
   <div class="cta glass reveal zoom">
     <img src="assets/lumen.webp" alt="">
     <h2 class="heading">Get <em>LUMEN 6.7</em></h2>
-    <p>Three steps and the lights come on.</p>
+    <p>Three steps and the lights come on. Available for both Windows and Android 12+. This app is built in Rust.</p>
+    <h3 class="os">Windows</h3>
     <ol>
       <li><b>1</b>Download <code>Lumen-Setup6.7.exe</code></li>
       <li><b>2</b>Run it and follow the installer</li>
       <li><b>3</b>Open Lumen and press play</li>
     </ol>
+    <h3 class="os">Android 12+</h3>
+    <ol>
+      <li><b>1</b>Download <code>Lumen6.7.apk</code></li>
+      <li><b>2</b>Open it and allow the install</li>
+      <li><b>3</b>Open Lumen and press play</li>
+    </ol>
     <div class="buttons">
       <a class="btn primary big magnetic" href="https://github.com/Lumen-in/Lumen-in.github.io/releases/download/v0.6.7/Lumen-Setup6.7.exe">Download for Windows</a>
+      <a class="btn android big magnetic" href="https://github.com/Lumen-in/Lumen-in.github.io/releases/download/v6.7.0/Lumen6.7.apk">Download for Android</a>
       <a class="btn glass magnetic" href="https://github.com/Lumen-in/Lumen-in.github.io" target="_blank" rel="noopener">View source</a>
     </div>
   </div>
@@ -213,6 +255,7 @@
   <h2 class="heading reveal">Questions</h2>
   <details class="glass reveal"><summary>Do I need to sign in?</summary><p>Downloaded songs play offline without signing in. Sign in to see your own library, likes and recommendations.</p></details>
   <details class="glass reveal"><summary>Windows shows a warning when I run the installer. Why?</summary><p>Windows warns about installers it does not recognise. Only run a copy downloaded from the link on this page, and read the source code if you want to check what it does.</p></details>
+  <details class="glass reveal"><summary>How do I install it on Android?</summary><p>You need Android 12 or newer. Open the downloaded APK, and if your phone asks, allow your browser to install apps. Only use the file from the link on this page.</p></details>
   <details class="glass reveal"><summary>Can I turn the animations off?</summary><p>Yes. With animations switched off in the app, the moving colours hold still.</p></details>
   <details class="glass reveal"><summary>Is Lumen made by YouTube or Google?</summary><p>No. Lumen is an independent, unofficial player and is not affiliated with YouTube or Google.</p></details>
 </section>
@@ -244,6 +287,7 @@
   <p class="shimmer">LUMEN 6.7</p>
   <div class="foot-links">
     <a href="https://github.com/Lumen-in/Lumen-in.github.io/releases/download/v0.6.7/Lumen-Setup6.7.exe">Download</a>
+    <a href="https://github.com/Lumen-in/Lumen-in.github.io/releases/download/v6.7.0/Lumen6.7.apk">Android APK</a>
     <a href="https://github.com/Lumen-in/Lumen-in.github.io" target="_blank" rel="noopener">Source code</a>
     <a href="https://github.com/Lumen-in" target="_blank" rel="noopener">GitHub</a>
     <a href="https://discord.gg/FzWUV5kKe" target="_blank" rel="noopener">Discord</a>
