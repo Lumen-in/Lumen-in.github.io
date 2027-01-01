@@ -392,7 +392,7 @@
 
   /* ================= gallery lightbox ================= */
   const box = $("#lightbox");
-  $$(".gallery figure").forEach((fig) => {
+  $$(".gallery figure, .phones figure").forEach((fig) => {
     fig.tabIndex = 0;
     const open = () => {
       if (fig.classList.contains("missing")) return;
